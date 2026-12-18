@@ -1,0 +1,120 @@
+
+package com.linkup.app
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.*
+
+class MainActivity : Activity() {
+
+    private val purple = Color.rgb(103, 58, 183)
+    private lateinit var layout: LinearLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        showHome()
+    }
+
+    private fun setup(title: String) {
+        layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.setPadding(24, 24, 24, 24)
+        layout.setBackgroundColor(Color.WHITE)
+
+        val heading = TextView(this)
+        heading.text = title
+        heading.textSize = 28f
+        heading.setTextColor(purple)
+        heading.gravity = Gravity.CENTER
+        heading.setPadding(10, 20, 10, 25)
+
+        layout.addView(heading)
+        setContentView(layout)
+    }
+
+    private fun addButton(name: String, action: () -> Unit) {
+        val button = Button(this)
+        button.text = name
+        button.setTextColor(Color.WHITE)
+        button.setBackgroundColor(purple)
+        layout.addView(button)
+        button.setOnClickListener { action() }
+    }
+
+    private fun addText(message: String) {
+        val text = TextView(this)
+        text.text = message
+        text.textSize = 17f
+        text.setTextColor(Color.DKGRAY)
+        text.setPadding(12, 12, 12, 12)
+        layout.addView(text)
+    }
+
+    private fun showHome() {
+        setup("🌍 LinkUp")
+        addText("Connect • Share • Friends")
+        addButton("🏠 Home") { showHome() }
+        addButton("👥 Friends") { showFriends() }
+        addButton("💬 Messenger") { showMessenger() }
+        addButton("👤 Profile") { showProfile() }
+        addButton("🌐 Languages") { showLanguages() }
+        addButton("➕ Create Post") { createPost() }
+        addText("Welcome to LinkUp!")
+        addText("Your World, Your Connections")
+    }
+
+    private fun showFriends() {
+        setup("👥 Friends")
+        addText("Find and connect with friends.")
+        addButton("Back to Home") { showHome() }
+    }
+
+    private fun showMessenger() {
+        setup("💬 Messenger")
+        addText("Your messages will appear here.")
+        addButton("Back to Home") { showHome() }
+    }
+
+    private fun showProfile() {
+        setup("👤 My Profile")
+        addText("Your name")
+        addText("Your profile information")
+        addButton("Back to Home") { showHome() }
+    }
+
+    private fun showLanguages() {
+        setup("🌐 Languages")
+        val languages = listOf(
+            "বাংলা", "हिन्दी", "English", "Kokborok",
+            "Assamese", "Bodo", "Gujarati", "Kannada",
+            "Kashmiri", "Konkani", "Maithili",
+            "Malayalam", "Manipuri", "Marathi",
+            "Nepali", "Odia", "Punjabi", "Sanskrit",
+            "Santali", "Sindhi", "Tamil", "Telugu", "Urdu"
+        )
+        languages.forEach { addText(it) }
+        addButton("Back to Home") { showHome() }
+    }
+
+    private fun createPost() {
+        setup("➕ Create Post")
+        val input = EditText(this)
+        input.hint = "What's on your mind?"
+        layout.addView(input)
+
+        addButton("Publish Post") {
+            val message = input.text.toString()
+            if (message.isNotBlank()) {
+                Toast.makeText(
+                    this,
+                    "Post created: $message",
+                    Toast.LENGTH_LONG
+                ).show()
+                showHome()
+            }
+        }
+        addButton("Back") { showHome() }
+    }
+}
