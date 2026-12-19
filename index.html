@@ -114,7 +114,19 @@ function addPost(){
   div.innerHTML = '<div class="profile"><div class="avatar">B</div><div><b>Benu Mala</b><br><small>Just now</small></div></div><p>'+t+'</p><div class="actions"><button onclick="like(this)">👍 Like <span>0</span></button><button onclick="comment(this)">💬 Comment</button><button>↗️ Share</button></div>';
   document.getElementById('feed').prepend(div);
   document.getElementById('postText').value = '';
-}
+function addPost(){
+let t=document.getElementById('postText').value;
+if(!t) return alert('কিছু লিখো');
+let file=document.getElementById('postImage').files[0];
+let div=document.createElement('div');
+div.className='card';
+let imgHtml='';
+if(file){let url=URL.createObjectURL(file);imgHtml='<img src="'+url+'" style="width:100%;border-radius:10px;margin-top:8px">';}
+div.innerHTML='<div class="p"><b>You</b><div>'+t+'</div>'+imgHtml+'<div style="margin-top:8px"><button onclick="like(this)">❤️ <span>0</span></button> <button onclick="comment(this)">💬 Comment</button></div></div>';
+document.getElementById('feed').prepend(div);
+document.getElementById('postText').value='';
+document.getElementById('postImage').value='';
+}}
 </script> 
 <div id="loginBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:99;align-items:center;justify-content:center"><div style="background:#fff;padding:20px;border-radius:10px;width:90%;max-width:320px;text-align:center"><h2 id="loginTitle" style="color:#1877f2">Log in to LinkUp</h2><br><input id="userName" placeholder="Name / Email" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-bottom:10px"><br><input type="password" placeholder="Password" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-bottom:10px"><br><button onclick="doLogin()" style="width:100%;background:#1877f2;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">Log In</button><br><br><button onclick="hideLogin()" style="border:none;background:none;color:red">Cancel</button></div></div><script>function showLogin(){document.getElementById('loginTitle').innerText='Log in to LinkUp';document.getElementById('loginBox').style.display='flex';}function showSignup(){document.getElementById('loginTitle').innerText='Sign Up for LinkUp';document.getElementById('loginBox').style.display='flex';}function hideLogin(){document.getElementById('loginBox').style.display='none';}function doLogin(){let n=document.getElementById('userName').value||'Friend';alert('Welcome to LinkUp, '+n+'!');hideLogin();}</script>
 <script>
