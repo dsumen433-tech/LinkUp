@@ -135,9 +135,6 @@ function showSignup(){document.getElementById('loginTitle').innerText='Sign Up f
 function hideLogin(){document.getElementById('loginBox').style.display='none';}
 function doLogin(){let n=document.getElementById('userName').value||'Friend';alert('Welcome to LinkUp, '+n+'!');hideLogin();}
 </script>
-<script>
-let postBtn=document.querySelector('button[onclick="addPost()"]');
-if(postBtn && !document.getElementById('postImage')){let inp=document.createElement('input');inp.type='file';inp.id='postImage';inp.accept='image/*';inp.style='margin:8px 0;width:100%';postBtn.parentNode.insertBefore(inp,postBtn);}
-</script>
+
 </body>
 </html>
