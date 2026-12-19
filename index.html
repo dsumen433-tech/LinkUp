@@ -1,120 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkUp - Connect Friends</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f2f5}
+header{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 15px;position:sticky;top:0;box-shadow:0 1px 5px #ccc;z-index:10}
+.logo{font-size:28px;font-weight:900;color:#1877f2}
+.search{background:#f0f2f5;padding:8px 12px;border-radius:20px;width:45%;border:none;outline:none}
+.main{display:flex;max-width:1100px;margin:15px auto;gap:15px;padding:0 10px}
+.left,.right{width:25%;display:none}
+@media(min-width:800px){.left,.right{display:block}}
+.card{background:#fff;border-radius:10px;padding:15px;margin-bottom:15px;box-shadow:0 1px 3px #ddd}
+.center{flex:1}
+.profile{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}
+.story-row{display:flex;gap:10px;overflow:auto}
+.story{min-width:110px;height:170px;border-radius:10px;color:#fff;padding:10px;display:flex;align-items:flex-end;font-weight:bold}
+.s1{background:linear-gradient(#ff6a00,#ff2d55)} .s2{background:linear-gradient(#1877f2,#00c6ff)} .s3{background:linear-gradient(#00b09b,#96c93d)} .s4{background:linear-gradient(#8e2de2,#4a00e0)}
+.post-input{width:100%;border:none;background:#f0f2f5;border-radius:20px;padding:12px;outline:none;margin-top:10px}
+.btn{width:100%;background:#1877f2;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold;margin-top:10px;cursor:pointer}
+.post-img{width:100%;border-radius:10px;margin-top:10px}
+.actions{display:flex;justify-content:space-around;border-top:1px solid #eee;margin-top:10px;padding-top:10px}
+.actions button{border:none;background:none;font-weight:bold;cursor:pointer;font-size:15px}
+.liked{color:#1877f2}
+.friend{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dot{width:10px;height:10px;background:#31a24c;border-radius:50%;margin-left:auto}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LinkUp</div>
+<input class="search" placeholder="🔍 Search LinkUp">
+<div><b>🏠 Home</b> &nbsp; 🔔 &nbsp; 💬 &nbsp; 👤</div>
+</header>
 
-package com.linkup.app
+<div class="main">
+<div class="left">
+<div class="card">
+<div class="profile"><div class="avatar">B</div><b>Benu Mala</b></div>
+<p>👥 Friends<br><br>👨‍👩‍👧 Groups<br><br>🏪 Marketplace<br><br>📺 Watch<br><br>⭐ Saved</p>
+</div>
+</div>
 
-import android.app.Activity
-import android.os.Bundle
-import android.graphics.Color
-import android.view.Gravity
-import android.widget.*
+<div class="center">
+<div class="card">
+<div class="story-row">
+<div class="story s1">+ Create Story</div>
+<div class="story s2">Rahul</div>
+<div class="story s3">Priya</div>
+<div class="story s4">Sumen</div>
+</div>
+</div>
 
-class MainActivity : Activity() {
+<div class="card">
+<div class="profile"><div class="avatar">B</div><b>Benu Mala</b></div>
+<input id="postText" class="post-input" placeholder="What's on your mind, Benu?">
+<button class="btn" onclick="addPost()">Post</button>
+</div>
 
-    private val purple = Color.rgb(103, 58, 183)
-    private lateinit var layout: LinearLayout
+<div id="feed">
+<div class="card">
+<div class="profile"><div class="avatar">R</div><div><b>Rahul Debbarma</b><br><small>2 hrs • Agartala</small></div></div>
+<p>আজকে আগরতলায় অনেক সুন্দর আবহাওয়া! 🌤️ সবাই কেমন আছো?</p>
+<img class="post-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800">
+<div class="actions">
+<button onclick="like(this)">👍 Like <span>12</span></button>
+<button onclick="comment(this)">💬 Comment</button>
+<button>↗️ Share</button>
+</div>
+</div>
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        showHome()
-    }
+<div class="card">
+<div class="profile"><div class="avatar">P</div><div><b>Priya Tripura</b><br><small>5 hrs • Udaipur</small></div></div>
+<p>নতুন ছবি তুললাম, কেমন হইছে? ❤️</p>
+<img class="post-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800">
+<div class="actions">
+<button onclick="like(this)">👍 Like <span>45</span></button>
+<button onclick="comment(this)">💬 Comment</button>
+<button>↗️ Share</button>
+</div>
+</div>
+</div>
+</div>
 
-    private fun setup(title: String) {
-        layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.setPadding(24, 24, 24, 24)
-        layout.setBackgroundColor(Color.WHITE)
+<div class="right">
+<div class="card">
+<h3>Online Friends</h3><br>
+<div class="friend"><div class="avatar" style="background:#ff2d55">R</div>Rahul <span class="dot"></span></div>
+<div class="friend"><div class="avatar" style="background:#00b09b">P</div>Priya <span class="dot"></span></div>
+<div class="friend"><div class="avatar" style="background:#8e2de2">S</div>Sumen <span class="dot"></span></div>
+<div class="friend"><div class="avatar" style="background:#ff6a00">A</div>Anjali <span class="dot"></span></div>
+</div>
+<div class="card"><h3>Sponsored</h3><br><p>🔥 LinkUp Premium - এখনই Join করো!</p></div>
+</div>
+</div>
 
-        val heading = TextView(this)
-        heading.text = title
-        heading.textSize = 28f
-        heading.setTextColor(purple)
-        heading.gravity = Gravity.CENTER
-        heading.setPadding(10, 20, 10, 25)
-
-        layout.addView(heading)
-        setContentView(layout)
-    }
-
-    private fun addButton(name: String, action: () -> Unit) {
-        val button = Button(this)
-        button.text = name
-        button.setTextColor(Color.WHITE)
-        button.setBackgroundColor(purple)
-        layout.addView(button)
-        button.setOnClickListener { action() }
-    }
-
-    private fun addText(message: String) {
-        val text = TextView(this)
-        text.text = message
-        text.textSize = 17f
-        text.setTextColor(Color.DKGRAY)
-        text.setPadding(12, 12, 12, 12)
-        layout.addView(text)
-    }
-
-    private fun showHome() {
-        setup("🌍 LinkUp")
-        addText("Connect • Share • Friends")
-        addButton("🏠 Home") { showHome() }
-        addButton("👥 Friends") { showFriends() }
-        addButton("💬 Messenger") { showMessenger() }
-        addButton("👤 Profile") { showProfile() }
-        addButton("🌐 Languages") { showLanguages() }
-        addButton("➕ Create Post") { createPost() }
-        addText("Welcome to LinkUp!")
-        addText("Your World, Your Connections")
-    }
-
-    private fun showFriends() {
-        setup("👥 Friends")
-        addText("Find and connect with friends.")
-        addButton("Back to Home") { showHome() }
-    }
-
-    private fun showMessenger() {
-        setup("💬 Messenger")
-        addText("Your messages will appear here.")
-        addButton("Back to Home") { showHome() }
-    }
-
-    private fun showProfile() {
-        setup("👤 My Profile")
-        addText("Your name")
-        addText("Your profile information")
-        addButton("Back to Home") { showHome() }
-    }
-
-    private fun showLanguages() {
-        setup("🌐 Languages")
-        val languages = listOf(
-            "বাংলা", "हिन्दी", "English", "Kokborok",
-            "Assamese", "Bodo", "Gujarati", "Kannada",
-            "Kashmiri", "Konkani", "Maithili",
-            "Malayalam", "Manipuri", "Marathi",
-            "Nepali", "Odia", "Punjabi", "Sanskrit",
-            "Santali", "Sindhi", "Tamil", "Telugu", "Urdu"
-        )
-        languages.forEach { addText(it) }
-        addButton("Back to Home") { showHome() }
-    }
-
-    private fun createPost() {
-        setup("➕ Create Post")
-        val input = EditText(this)
-        input.hint = "What's on your mind?"
-        layout.addView(input)
-
-        addButton("Publish Post") {
-            val message = input.text.toString()
-            if (message.isNotBlank()) {
-                Toast.makeText(
-                    this,
-                    "Post created: $message",
-                    Toast.LENGTH_LONG
-                ).show()
-                showHome()
-            }
-        }
-        addButton("Back") { showHome() }
-    }
+<script>
+function like(btn){
+  let s = btn.querySelector('span');
+  let n = parseInt(s.innerText);
+  if(btn.classList.contains('liked')){ s.innerText = n-1; btn.classList.remove('liked'); }
+  else{ s.innerText = n+1; btn.classList.add('liked'); }
 }
+function comment(btn){ let c = prompt('Comment লিখো:'); if(c) alert('তোমার Comment: ' + c); }
+function addPost(){
+  let t = document.getElementById('postText').value;
+  if(!t) return alert('কিছু লিখো আগে!');
+  let div = document.createElement('div');
+  div.className = 'card';
+  div.innerHTML = '<div class="profile"><div class="avatar">B</div><div><b>Benu Mala</b><br><small>Just now</small></div></div><p>'+t+'</p><div class="actions"><button onclick="like(this)">👍 Like <span>0</span></button><button onclick="comment(this)">💬 Comment</button><button>↗️ Share</button></div>';
+  document.getElementById('feed').prepend(div);
+  document.getElementById('postText').value = '';
+}
+</script>
+</body>
+</html>
