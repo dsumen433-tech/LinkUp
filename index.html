@@ -290,7 +290,13 @@ setInterval(()=>{
 }
   </style>
   <script>
-window.showLogin = function(){ return false; };
+setInterval(function(){
+  document.querySelectorAll('div').forEach(function(d){
+    if(d.innerText && d.innerText.includes('Log in to LinkUp')){
+      d.style.display='none';
+    }
+  });
+},500);
   </script>
 </body>
 </html>
