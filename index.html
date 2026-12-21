@@ -274,5 +274,24 @@ addFollow();
   [style*="width:"]{width:100% !important}
 }
   </style>
+  <script>
+function fixLogin(){
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.trim()==='Cancel'){
+      b.onclick=()=>{
+        let popup=b.closest('div');
+        for(let i=0;i<5 && popup;i++){ popup.style.display='none'; popup=popup.parentElement; }
+        document.querySelectorAll('div').forEach(d=>{
+          if(d.textContent.includes('Log in to LinkUp') && d.textContent.length<500){
+            d.style.display='none';
+          }
+        });
+      };
+    }
+  });
+}
+setInterval(fixLogin, 1000);
+fixLogin();
+  </script>
 </body>
 </html>
