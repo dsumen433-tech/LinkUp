@@ -275,5 +275,19 @@ setInterval(()=>{
   });
 }, 1000);
   </script>
+  <style>
+@media (max-width: 768px){
+  body{overflow-x:hidden !important}
+  body *{max-width:100% !important; box-sizing:border-box !important}
+  body > div, body > div > div, body > div > div > div{
+    display:block !important;
+    width:100% !important;
+    flex:none !important;
+    float:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+  }
+}
+  </style>
 </body>
 </html>
