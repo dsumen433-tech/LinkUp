@@ -315,5 +315,23 @@ setInterval(()=>{
   document.body.style.display='block';
 }, 500);
   </script>
+  <script>
+setInterval(()=>{
+  document.querySelectorAll('div').forEach(d=>{
+    if(d.textContent.includes('Log in to LinkUp')){
+      let p=d;
+      for(let i=0;i<6;i++){ if(p.parentElement) p=p.parentElement; }
+      if(p && p.textContent.includes('Log in to LinkUp')){
+        p.style.display='none';
+        p.remove();
+      }
+    }
+    if(d.style.background && d.style.background.includes('rgba(0,0,0')){
+      d.style.display='none';
+    }
+  });
+  document.body.style.opacity='1';
+}, 800);
+  </script>
 </body>
 </html>
