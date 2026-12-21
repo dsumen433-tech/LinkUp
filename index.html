@@ -235,5 +235,27 @@ function addShare(){
 setInterval(addShare, 1000);
 addShare();
   </script>
+  <script>
+function addFollow(){
+  document.querySelectorAll('button').forEach(b=>{
+    if(!b.textContent.includes('Follow')) return;
+    if(b.dataset.follow) return;
+    b.dataset.follow='1';
+    b.onclick=()=>{
+      if(b.textContent.includes('Following')){
+        b.textContent='Follow';
+        b.style.background='#1877F2';
+        b.style.color='white';
+      }else{
+        b.textContent='Following ✓';
+        b.style.background='#e4e6eb';
+        b.style.color='black';
+      }
+    };
+  });
+}
+setInterval(addFollow, 1000);
+addFollow();
+  </script>
 </body>
 </html>
