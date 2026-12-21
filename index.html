@@ -194,5 +194,26 @@ function addCommentBox(){
 setInterval(addCommentBox, 1000);
 addCommentBox();
   </script>
+  <script>
+function addImageZoom(){
+  document.querySelectorAll('img').forEach(img=>{
+    if(img.dataset.zoom) return;
+    img.dataset.zoom='1';
+    img.style.cursor='zoom-in';
+    img.onclick=()=>{
+      let ov=document.createElement('div');
+      ov.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:9999';
+      let big=document.createElement('img');
+      big.src=img.src;
+      big.style.cssText='max-width:95%;max-height:95%;border-radius:10px';
+      ov.appendChild(big);
+      ov.onclick=()=>ov.remove();
+      document.body.appendChild(ov);
+    };
+  });
+}
+setInterval(addImageZoom, 1000);
+addImageZoom();
+  </script>
 </body>
 </html>
