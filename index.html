@@ -148,5 +148,28 @@ function addLikeButtons(){
 setInterval(addLikeButtons, 1000);
 addLikeButtons();
 </script>
+  <script>
+function addCommentBox(){
+  document.querySelectorAll('.post').forEach(p=>{
+    if(p.querySelector('.comment-box')) return;
+    let div=document.createElement('div');
+    div.className='comment-box';
+    div.style.cssText='margin-top:8px';
+    div.innerHTML='<div class="comment-list" style="font-size:14px;text-align:left"></div><input class="comment-input" placeholder="Comment লিখো..." style="width:70%;padding:6px;border-radius:15px;border:1px solid #ccc"><button class="comment-btn" style="padding:6px 10px;border:none;border-radius:15px;background:#1877f2;color:white;margin-left:5px">Send</button>';
+    div.querySelector('.comment-btn').onclick=()=>{
+      let inp=div.querySelector('.comment-input');
+      if(!inp.value.trim()) return;
+      let d=document.createElement('div');
+      d.textContent='💬 '+inp.value;
+      d.style.cssText='background:#f0f2f5;padding:6px 10px;border-radius:12px;margin:4px 0;text-align:left';
+      div.querySelector('.comment-list').appendChild(d);
+      inp.value='';
+    };
+    p.appendChild(div);
+  });
+}
+setInterval(addCommentBox, 1000);
+addCommentBox();
+  </script>
 </body>
 </html>
