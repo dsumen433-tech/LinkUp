@@ -215,5 +215,25 @@ function addImageZoom(){
 setInterval(addImageZoom, 1000);
 addImageZoom();
   </script>
+  <script>
+function addShare(){
+  document.querySelectorAll('button').forEach(b=>{
+    if(!b.textContent.includes('Share')) return;
+    if(b.dataset.share) return;
+    b.dataset.share='1';
+    b.onclick=()=>{
+      let link='https://dsumen433-tech.github.io/LinkUp/';
+      if(navigator.share){
+        navigator.share({title:'LinkUp',text:'LinkUp দেখো!',url:link});
+      }else{
+        navigator.clipboard.writeText(link);
+        alert('Link Copy হয়ে গেছে! এখন WhatsApp এ Paste করো');
+      }
+    };
+  });
+}
+setInterval(addShare, 1000);
+addShare();
+  </script>
 </body>
 </html>
