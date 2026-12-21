@@ -265,5 +265,14 @@ addFollow();
   main, section, .container{flex-direction:column !important; display:block !important}
 }
 </style>  
+  <style>
+@media (max-width: 768px){
+  *{max-width:100% !important; box-sizing:border-box !important}
+  body > *{display:block !important; width:100% !important}
+  [style*="flex"]{flex-direction:column !important; display:block !important}
+  [style*="grid"]{display:block !important}
+  [style*="width:"]{width:100% !important}
+}
+  </style>
 </body>
 </html>
