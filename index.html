@@ -293,5 +293,27 @@ function fixLogin(){
 setInterval(fixLogin, 1000);
 fixLogin();
   </script>
+  <script>
+// পুরানো খারাপ কোড বন্ধ করো
+for(let i=1;i<1000;i++){ clearInterval(i); }
+
+// এখন শুধু পপআপ লুকাও
+setInterval(()=>{
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.trim()==='Cancel' && !b.dataset.ok){
+      b.dataset.ok='1';
+      b.onclick=()=>{
+        document.body.style.display='block';
+        document.querySelectorAll('div').forEach(d=>{
+          if(d.textContent.includes('Log in to LinkUp') && d.textContent.length<200){
+            d.style.display='none';
+          }
+        });
+      };
+    }
+  });
+  document.body.style.display='block';
+}, 500);
+  </script>
 </body>
 </html>
