@@ -290,13 +290,16 @@ setInterval(()=>{
 }
   </style>
   <script>
-setInterval(function(){
-  document.querySelectorAll('div').forEach(function(d){
-    if(d.innerText && d.innerText.includes('Log in to LinkUp')){
-      d.style.display='none';
-    }
+<style>
+div{animation:none!important}
+</style>
+<script>
+function kill(){
+  document.querySelectorAll('*').forEach(function(e){
+    if(e.textContent=='Log in to LinkUp'){ e.parentElement.parentElement.remove(); }
   });
-},500);
-  </script>
-</body>
+}
+setInterval(kill,300);
+kill();
+</script>
 </html>
